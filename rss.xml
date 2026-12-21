@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>I'm Helo</title><link>https://m-cafe.github.io/blog/</link><description>我的旅途，和蒲公英的约定</description>
+<item><title>每日待办-10月末</title><link>https://m-cafe.github.io/blog/2025/10/24/%E5%BE%85%E5%8A%9E%E4%BA%8B%E9%A1%B9-3%E6%9C%88/</link><guid>https://m-cafe.github.io/blog/2025/10/24/%E5%BE%85%E5%8A%9E%E4%BA%8B%E9%A1%B9-3%E6%9C%88/</guid>
+<pubDate>Thu, 23 Oct 2025 15:41:00 GMT</pubDate><description>“真的很久，很久没有更新了”</description></item>
+<item><title>每日已办</title><link>https://m-cafe.github.io/blog/2025/10/24/%E6%AF%8F%E6%97%A5%E5%B7%B2%E5%8A%9E/</link><guid>https://m-cafe.github.io/blog/2025/10/24/%E6%AF%8F%E6%97%A5%E5%B7%B2%E5%8A%9E/</guid>
+<pubDate>Thu, 23 Oct 2025 15:39:10 GMT</pubDate><description>10-24 重新更新了网页</description></item>
+<item><title>电路题目合集1</title><link>https://m-cafe.github.io/blog/2025/05/16/%E7%94%B5%E8%B7%AF%E9%A2%98%E7%9B%AE%E5%90%88%E9%9B%861/</link><guid>https://m-cafe.github.io/blog/2025/05/16/%E7%94%B5%E8%B7%AF%E9%A2%98%E7%9B%AE%E5%90%88%E9%9B%861/</guid>
+<pubDate>Fri, 16 May 2025 12:30:49 GMT</pubDate><description>每个合集目前准备放30题左右的容量，主要以图片形式</description></item>
+<item><title>电路中的常用方法-回路电流法</title><link>https://m-cafe.github.io/blog/2025/02/24/%E7%94%B5%E8%B7%AF%E4%B8%AD%E7%9A%84%E5%B8%B8%E7%94%A8%E6%96%B9%E6%B3%95-%E5%9B%9E%E8%B7%AF%E7%94%B5%E6%B5%81%E6%B3%95/</link><guid>https://m-cafe.github.io/blog/2025/02/24/%E7%94%B5%E8%B7%AF%E4%B8%AD%E7%9A%84%E5%B8%B8%E7%94%A8%E6%96%B9%E6%B3%95-%E5%9B%9E%E8%B7%AF%E7%94%B5%E6%B5%81%E6%B3%95/</guid>
+<pubDate>Mon, 24 Feb 2025 06:58:22 GMT</pubDate><description>关于回路电流法，其实也是基于基尔霍夫定理的一种电流分析方式（回路电流的本质是KVL方程）</description></item>
+<item><title>有意义的题目-电路叠加定理篇</title><link>https://m-cafe.github.io/blog/2025/02/23/%E6%9C%89%E6%84%8F%E4%B9%89%E7%9A%84%E9%A2%98%E7%9B%AE-%E7%94%B5%E8%B7%AF%E5%8F%A0%E5%8A%A0%E5%AE%9A%E7%90%86/</link><guid>https://m-cafe.github.io/blog/2025/02/23/%E6%9C%89%E6%84%8F%E4%B9%89%E7%9A%84%E9%A2%98%E7%9B%AE-%E7%94%B5%E8%B7%AF%E5%8F%A0%E5%8A%A0%E5%AE%9A%E7%90%86/</guid>
+<pubDate>Sun, 23 Feb 2025 12:43:51 GMT</pubDate><description>今天一共写了两道电路大题，一题是九大综合理工的，主要考点是网孔电流法</description></item>
+<item><title>经常忘记的三角函数知识</title><link>https://m-cafe.github.io/blog/2025/02/23/%E7%BB%8F%E5%B8%B8%E5%BF%98%E8%AE%B0%E7%9A%84%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0%E7%9F%A5%E8%AF%86/</link><guid>https://m-cafe.github.io/blog/2025/02/23/%E7%BB%8F%E5%B8%B8%E5%BF%98%E8%AE%B0%E7%9A%84%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0%E7%9F%A5%E8%AF%86/</guid>
+<pubDate>Sun, 23 Feb 2025 01:32:33 GMT</pubDate><description>万能代换公式</description></item>
+<item><title>test</title><link>https://m-cafe.github.io/blog/2025/02/23/test/</link><guid>https://m-cafe.github.io/blog/2025/02/23/test/</guid>
+<pubDate>Sun, 23 Feb 2025 01:05:49 GMT</pubDate><description>这是一篇博客是为了测试能否正常显示数学公式</description></item>
+<item><title>我的第一篇博客</title><link>https://m-cafe.github.io/blog/2025/02/22/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/</link><guid>https://m-cafe.github.io/blog/2025/02/22/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/</guid>
+<pubDate>Sat, 22 Feb 2025 14:49:56 GMT</pubDate><description>这是我的第一篇博客</description></item>
+</channel></rss>

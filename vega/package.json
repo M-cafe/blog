@@ -1,0 +1,6 @@
+{
+  "name": "helo-borrow-wind",
+  "private": true,
+  "type": "module",
+  "description": "《借风》——Helo 博客「星系」里的蒲公英种子滑翔小游戏（纯原生 Canvas 2D，无依赖）"
+}

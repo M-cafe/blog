@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#E9EDEA">
+  <title>借风 · 星系 | I'm Helo</title>
+  <meta name="description" content="《借风》：一粒蒲公英种子，借山谷里的风落向适合发芽的土。Helo 博客星系小游戏。">
+  <link rel="icon" type="image/png" href="/blog/images/favicon.ico">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bw booting" data-phase="ready" data-sky="day">
+  <canvas id="scene" tabindex="-1" role="img" aria-label="借风：一粒蒲公英种子从岩崖花头飘下，随风飞过有热气流、云、湖水和电线杆的山谷。"></canvas>
+
+  <div id="ui" class="ui">
+    <header class="topbar">
+      <div class="brand" aria-label="当前游戏与种子标本">
+        <h1 class="brand-title">借风</h1>
+        <span class="specimen" id="specimen">标本</span>
+      </div>
+      <nav class="actions" aria-label="游戏操作">
+        <button id="btn-help" class="btn text-btn" type="button">说明</button>
+        <button id="btn-sound" class="btn text-btn" type="button" aria-pressed="false">声音：关</button>
+        <button id="btn-theme" class="btn text-btn" type="button" aria-label="切换明暗">明暗</button>
+        <button id="btn-pause" class="btn text-btn" type="button">暂停</button>
+        <a class="btn text-btn" href="/blog/">返回</a>
+      </nav>
+    </header>
+
+    <div class="bottom">
+      <div class="bottom-left">
+        <p id="hint" class="hint" role="status" aria-live="polite"></p>
+        <p id="hint-keys" class="hint-keys" hidden></p>
+        <div id="typebar" class="typebar" role="radiogroup" aria-label="种子类型">
+          <button class="type-btn" type="button" role="radio" aria-checked="true" data-type="0" title="身轻，落得慢，被风带得远" aria-label="轻：身轻，落得慢，被风带得远">
+            <svg class="seed-art" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+              <g class="pappus" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M60 84 Q54 46 18 30"/>
+                <path d="M60 84 Q55 42 26 18"/>
+                <path d="M60 84 Q57 40 38 12"/>
+                <path d="M60 84 Q58 36 50 8"/>
+                <path d="M60 84 Q60 34 62 6"/>
+                <path d="M60 84 Q62 38 76 12"/>
+                <path d="M60 84 Q64 42 90 20"/>
+                <path d="M60 84 Q66 46 102 32"/>
+                <path d="M60 84 Q68 52 106 48"/>
+                <path d="M60 84 Q52 54 14 48"/>
+                <g opacity="0.68">
+                  <path d="M60 84 Q52 56 34 42"/>
+                  <path d="M60 84 Q55 50 44 30"/>
+                  <path d="M60 84 Q58 46 56 26"/>
+                  <path d="M60 84 Q61 46 68 28"/>
+                  <path d="M60 84 Q65 52 78 36"/>
+                  <path d="M60 84 Q67 58 90 44"/>
+                </g>
+              </g>
+              <path class="seed-beak" d="M60 84 Q60.5 112 60 134" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse class="seed-body" cx="60" cy="141" rx="5.2" ry="9.5" transform="rotate(4 60 141)" fill="currentColor"/>
+            </svg>
+            <span class="type-name">轻</span>
+          </button>
+          <button class="type-btn" type="button" role="radio" aria-checked="false" data-type="1" title="长喙稳，落得快，落点更准" aria-label="长喙：长喙稳，落得快，落点更准">
+            <svg class="seed-art" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+              <g class="pappus" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M60 68 Q55 40 26 26"/>
+                <path d="M60 68 Q56 36 34 14"/>
+                <path d="M60 68 Q58 33 46 8"/>
+                <path d="M60 68 Q59 30 57 4"/>
+                <path d="M60 68 Q60 30 64 5"/>
+                <path d="M60 68 Q62 33 75 10"/>
+                <path d="M60 68 Q64 38 88 18"/>
+                <path d="M60 68 Q66 42 98 28"/>
+                <path d="M60 68 Q67 48 100 40"/>
+                <path d="M60 68 Q53 46 22 42"/>
+                <g opacity="0.68">
+                  <path d="M60 68 Q54 48 40 32"/>
+                  <path d="M60 68 Q60 42 60 24"/>
+                  <path d="M60 68 Q66 48 80 34"/>
+                </g>
+              </g>
+              <path class="seed-beak" d="M60 68 Q61 108 60 140" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse class="seed-body" cx="60" cy="148" rx="5.2" ry="9.2" transform="rotate(3 60 148)" fill="currentColor"/>
+            </svg>
+            <span class="type-name">长喙</span>
+          </button>
+          <button class="type-btn" type="button" role="radio" aria-checked="false" data-type="2" title="沾了水也能张开，湿润土也能发芽" aria-label="耐湿：沾了水也能张开，湿润土也能发芽">
+            <svg class="seed-art" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+              <g class="pappus" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+                <path d="M60 86 Q55 64 34 48"/>
+                <path d="M60 86 Q55 60 40 36"/>
+                <path d="M60 86 Q57 58 48 30"/>
+                <path d="M60 86 Q58 56 55 26"/>
+                <path d="M60 86 Q59 55 61 24"/>
+                <path d="M60 86 Q61 56 67 27"/>
+                <path d="M60 86 Q63 58 73 32"/>
+                <path d="M60 86 Q65 60 82 38"/>
+                <path d="M60 86 Q66 64 88 50"/>
+                <path d="M60 86 Q53 68 30 58"/>
+                <path d="M60 86 Q68 68 92 60"/>
+                <g opacity="0.68">
+                  <path d="M60 86 Q54 68 42 54"/>
+                  <path d="M60 86 Q58 62 52 40"/>
+                  <path d="M60 86 Q60 60 60 38"/>
+                  <path d="M60 86 Q62 62 70 42"/>
+                  <path d="M60 86 Q66 70 80 56"/>
+                </g>
+                <circle class="drop" cx="34" cy="53" r="2.6"/>
+                <circle class="drop" cx="88" cy="55" r="2.4"/>
+                <circle class="drop" cx="48" cy="35" r="2.2"/>
+              </g>
+              <path class="seed-beak" d="M60 86 Q60.5 112 60 137" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse class="seed-body" cx="60" cy="143" rx="5.4" ry="9.4" fill="currentColor"/>
+            </svg>
+            <span class="type-name">耐湿</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="replay-badge" class="badge" hidden>回放中 · 按 R 自己飞</div>
+
+  <section id="panel-pause" class="panel panel-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="sheet pause-sheet">
+      <p class="eyebrow">借风</p>
+      <h2 id="pause-title" class="sheet-title">已暂停</h2>
+      <p class="panel-note">风停在原处。继续飞，或换一张天气图。</p>
+      <div class="panel-actions menu-col">
+        <button id="btn-resume" class="menu-item menu-primary" type="button">继续飞</button>
+        <button id="btn-restart" class="menu-item" type="button">重开本图</button>
+        <button id="btn-newmap" class="menu-item" type="button">换新地图</button>
+        <button id="btn-daily" class="menu-item" type="button">今日地图</button>
+        <button id="btn-loadcode" class="menu-item" type="button">用编号回放</button>
+        <a class="menu-item" href="/blog/">返回博客</a>
+        <button id="btn-help-from-pause" class="menu-item menu-quiet" type="button">这里怎么算的？</button>
+      </div>
+      <div class="panel-settings">
+        <label class="setting-row">
+          <span>声音</span>
+          <span class="switch-text">
+            <input id="chk-sound" type="checkbox" role="switch" aria-label="声音（实时合成）">
+            <span class="switch-opt opt-off" aria-hidden="true">关</span>
+            <span class="switch-sep" aria-hidden="true">/</span>
+            <span class="switch-opt opt-on" aria-hidden="true">开</span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span>音量</span>
+          <input id="rng-volume" type="range" min="0" max="100" step="1" value="60" aria-label="音量">
+        </label>
+        <label class="setting-row">
+          <span>减少动态效果</span>
+          <span class="switch-text">
+            <input id="chk-reduce" type="checkbox" role="switch" aria-label="减少动态效果">
+            <span class="switch-opt opt-off" aria-hidden="true">关</span>
+            <span class="switch-sep" aria-hidden="true">/</span>
+            <span class="switch-opt opt-on" aria-hidden="true">开</span>
+          </span>
+        </label>
+        <p class="setting-note" id="sound-note">风声随相对风速变化；挂到电线时有拨弦声。所有声音都由浏览器实时合成，不加载音频文件。</p>
+      </div>
+      <p class="panel-foot">P 或 Esc 继续飞 · 设置即时生效</p>
+    </div>
+  </section>
+
+  <section id="panel-help" class="panel panel-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="help-page">
+      <header class="help-head">
+        <p class="eyebrow">说明</p>
+        <h2 id="help-title">这里怎么算的</h2>
+      </header>
+      <div class="help-section">
+        <h3>操作</h3>
+        <p>按住，收起冠毛，穿过逆风；松开，让风托住你。鼠标或触屏按住画面，电脑上按空格或 ↓。第一下会把你从花头吹落。</p>
+        <p>P 暂停或继续，R 重开。飞行中 Esc 是暂停，暂停时 Esc 是继续；只有在起始界面或结果界面按 Esc 才返回博客。点按按钮不会让种子起飞。种子选择可以用 Tab 聚焦，再用方向键切换。</p>
+      </div>
+      <div class="help-section">
+        <h3>风从哪里来</h3>
+        <ul>
+          <li>低层（约 12 米以下）顺风；中层（18–28 米）逆风；高层（35 米以上）顺风。选择高度，就是选择方向。</li>
+          <li>起点右前方先有一股热气流（细流线向上、草叶与烟雾上抬），把它借力托高；热气流后面挂着一段“逆风檐”，张开会被吹回去，按住收拢就能快速穿过去。</li>
+          <li>迎风坡把风抬起来，背风坡有回卷的转子；晒热的地面升起热气流；云里能借上升气流，但冠毛会沾湿。</li>
+          <li>白天湖风从湖面吹向两岸，日暮后转为陆风；傍晚以后热气流会减弱。</li>
+        </ul>
+      </div>
+      <div class="help-section">
+        <h3>落点决定结局</h3>
+        <ul>
+          <li><strong>沃土</strong>（浅绿草地）：发芽，得落点分与发芽分。</li>
+          <li><strong>湿润土</strong>（深绿河岸与低洼）：只有<strong>耐湿</strong>种子能发芽。</li>
+          <li><strong>岩坡 / 碎石滩</strong>（灰色）：太硬，不能扎根。</li>
+          <li><strong>湖面</strong>（蓝色）：落进水里，随波漂走。</li>
+          <li>电线不是土，但张开冠毛慢落时可以挂住停一下，再按住收拢落下；离开山谷边界也算失败。</li>
+        </ul>
+        <p class="muted">没有倒计时。落地那一刻，位置与地表决定结果；即使不操作，也会在几分钟内落地，不会永远悬停。</p>
+      </div>
+      <div class="help-section">
+        <h3>数字与取舍</h3>
+        <ul>
+          <li>张开冠毛的终端下落速度：轻 0.50、长喙 0.66、耐湿 0.58 米/秒；收拢时约 3.5–3.9 米/秒。</li>
+          <li>阻力按相对空气速度的平方计算；冠毛越收拢阻力越小。湿度会让冠毛张不满（轻 55%、长喙 50%、耐湿仅 12%），并拖慢张开；离开云后，晴天比夜里干得快。</li>
+          <li>固定物理步长 1/120 秒，限制追帧，不同刷新率下结果一致。一局约 1–4 分钟；空间与时间经过压缩，上升气流已加强，傍晚会减弱。</li>
+          <li>种子标本来自 8 篇文章的分类（直线=日志，电阻折线=电路，正弦弧线=数学，空心圆=测试），只改外形，不改数值。</li>
+          <li>回放编号记录地图、种子类型、标本与每次按住的时刻；同一版本、同一浏览器可复现同一局。</li>
+        </ul>
+      </div>
+      <div class="help-actions">
+        <button id="btn-help-close" class="menu-item menu-primary" type="button">知道了</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-result" class="panel panel-result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+    <div class="sheet result-sheet">
+      <p class="eyebrow">落点</p>
+      <h2 id="result-title" class="result-title"></h2>
+      <p class="result-sub" id="result-sub"></p>
+      <p class="result-sentence" id="result-sentence"><span class="rs-clause">飞了 <span id="result-distance" class="rs-val"></span>，</span><span class="rs-clause">借到 <span id="result-air" class="rs-val"></span> 股气流，</span><span class="rs-clause">落在 <span id="result-material" class="rs-val"></span>，</span><span class="rs-clause">记 <span id="result-score" class="rs-val"></span> 分。</span></p>
+      <p class="result-compare" id="result-compare"></p>
+      <p class="result-persist" id="result-persist" hidden></p>
+      <div class="result-actions">
+        <button id="btn-again" class="brush-btn" type="button">
+          <span class="brush-text">再飞一次</span>
+          <svg class="brush-stroke" viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="brush-ink" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#e3ac1b" stop-opacity="1"/>
+                <stop offset="0.55" stop-color="#e3ac1b" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#e3ac1b" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 12 C24 6, 48 9, 78 7 C110 5, 146 7, 180 10 C196 11.5, 208 13, 216 15 C206 18.5, 190 20.5, 170 21 C140 21.5, 112 23, 84 22 C58 21.5, 30 21, 12 17.5 C7 16.5, 3 15, 4 12 Z" fill="url(#brush-ink)"/>
+          </svg>
+        </button>
+        <div class="action-group">
+          <h3 class="group-title">继续玩</h3>
+          <div class="group-links">
+            <button id="btn-result-new" class="text-link" type="button">换新地图</button>
+            <button id="btn-result-daily" class="text-link" type="button">今日地图</button>
+          </div>
+        </div>
+        <div class="action-group">
+          <h3 class="group-title">读文章</h3>
+          <div class="group-links">
+            <a id="link-article" class="text-link" href="/blog/">读旧文</a>
+          </div>
+        </div>
+        <div class="action-group">
+          <h3 class="group-title">编号与回放</h3>
+          <p class="result-code"><code id="result-code"></code></p>
+          <div class="group-links">
+            <button id="btn-result-replay" class="text-link" type="button">看回放</button>
+            <button id="btn-copy" class="text-link" type="button">复制编号</button>
+            <a class="text-link" href="/blog/">返回博客</a>
+          </div>
+        </div>
+      </div>
+      <p class="panel-foot">按 Esc 返回博客 · 种子标本来自文章，只改外形不改数值</p>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="noscript">
+      <p>《借风》需要 JavaScript 才能起飞。</p>
+      <p><a href="/blog/">回到 Helo 博客</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
