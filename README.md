@@ -1,7 +1,5 @@
 # Helo · 我的旅途，和蒲公英的约定
 
-这个博客的文章和站点文字都放在源码里，改完提交到 GitHub 就会自动发布。
-
 ## 文章在哪
 
 文章在 `content/posts/` 里，一篇一个 `.md` 文件（例如 `content/posts/first-post.md`）。用任何文本编辑器打开就能改。
