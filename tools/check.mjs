@@ -4,7 +4,6 @@ import {load} from 'cheerio'
 import {base} from './content.mjs'
 
 const parse = f => load(readFileSync(f))
-const baseline = JSON.parse(readFileSync('tests/fixtures/baseline.json', 'utf8'))
 const errors = []
 const files = globSync('dist/**/*.html')
 let links = 0, photos = 0, equations = 0
@@ -27,55 +26,24 @@ for (const file of files) {
   if (ld['@type'] === 'BlogPosting') articles.push({file, $, ld})
 }
 
-// 1. 基线文章逐篇对比：标题、网址、日期、分类、标签、摘要、正文纯文本、公式 TeX、图片 data-original
-for (const post of baseline.posts) {
-  const file = pathOf(new URL(post.canonical))
-  assert.ok(existsSync(file), '缺少基线文章：' + file)
-  const $ = parse(file)
-  assert.equal($('link[rel=canonical]').attr('href'), post.canonical, 'canonical 改变：' + file)
-  assert.equal($('article h1').first().text().trim(), post.title, '标题改变：' + file)
-  const ldRaw = $('script[type="application/ld+json"]').text()
-  const ld = JSON.parse(ldRaw)
-  assert.equal(ld['@type'], 'BlogPosting', file)
-  assert.equal(ld.headline, post.title, '结构化标题改变：' + file)
-  assert.equal(ld.datePublished, post.published, '发布日期改变：' + file)
-  assert.equal(ld.dateModified, post.updated, '更新日期改变：' + file)
-  assert.equal(ld.articleSection, post.category, '分类改变：' + file)
-  assert.deepEqual(ld.keywords, post.tags, '标签改变：' + file)
-  assert.equal($('meta[name="description"]').attr('content'), post.excerpt, '摘要改变：' + file)
-
-  const root = $('.prose').clone()
-  assert.equal(root.length, 1, '缺少正文：' + file)
-  const postEquations = []
-  root.find('[data-tex]').each((_, el) => {
-    const node = $(el)
-    const annotation = node.find('annotation').text()
-    const source = node.attr('data-tex') || ''
-    postEquations.push(plain(annotation || source))
-    node.replaceWith(annotation || source)
-  })
-  assert.equal(plain(root.text()), post.text, '正文纯文本改变：' + file)
-  assert.deepEqual(postEquations, post.equations, '公式 TeX 改变：' + file)
-
-  const images = $('.prose img').toArray().map(el => {
-    const attr = $(el).attr('data-original')
-    assert.ok(attr, '正文图片缺少 data-original：' + file)
-    const u = new URL(attr, post.canonical)
-    assert.equal(u.origin, base, file)
-    return decodeURIComponent(u.pathname)
-  })
-  assert.deepEqual(images, post.images, '正文图片 data-original 改变：' + file)
-  assert.ok($('body').text().includes(post.title), file)
-  assert.equal($('.katex-error').length, 0, '公式渲染失败：' + file)
+// 1. 每篇文章的基本结构：作者可以自由改写、删除、新增文章，这里只检查页面没有生成坏
+//    （迁移时的逐字对比底稿留在 tests/fixtures/baseline.json，仅作记录，不再拦截发布）
+assert.ok(articles.length >= 1, '一篇文章都没有生成')
+for (const {file, $, ld} of articles) {
+  const title = $('article h1').first().text().trim()
+  assert.ok(title, '文章缺少标题：' + file)
+  assert.equal(ld.headline, title, '结构化标题与页面标题不一致：' + file)
+  assert.ok($('link[rel=canonical]').attr('href'), '文章缺少 canonical：' + file)
+  assert.equal($('.prose').length, 1, '缺少正文：' + file)
+  assert.equal($('.katex-error').length, 0, '公式渲染失败（检查 $ 是否成对、TeX 是否写错）：' + file)
+  for (const el of $('.prose img').toArray()) assert.ok($(el).attr('data-original'), '正文图片缺少 data-original：' + file)
 }
 
-// 2. 基线页面清单存在；新页面允许增加
-for (const url of baseline.pages) {
-  const file = pathOf(new URL(url, base))
-  assert.ok(existsSync(file), '缺少基线页面：' + url)
+// 2. 站点的固定页面必须存在
+for (const path of ['', 'archives/', 'categories/', 'tags/', 'friends/', 'links/', 'about/', '404.html']) {
+  const file = pathOf(new URL('/blog/' + path, base))
+  assert.ok(existsSync(file), '缺少页面：/blog/' + path)
 }
-// 注：baseline.pageTexts 保存的是迁移前的页面文字快照，用于人工核对迁移前后一致；
-// 新文章会改变首页列表和数量，site.yml 也允许作者修改，所以这里不把整页文字写死。
 
 // 3. 所有文章（含新文章）的图片、公式统计与原始图片文件检查
 for (const {file, $} of articles) {
@@ -210,9 +178,5 @@ for (const file of ['dist/index.html', 'dist/about/index.html']) {
   }
 }
 
-assert.ok(articles.length >= baseline.counts.posts, '文章数少于基线')
-assert.ok(equations >= baseline.counts.equations, '公式数少于基线')
-assert.ok(photos >= baseline.counts.photos, '图片数少于基线')
-assert.ok(files.length >= baseline.counts.pages, '页面数少于基线')
 console.log({pages: files.length, posts: articles.length, photos, equations, links})
 assert.deepEqual(errors, [])
