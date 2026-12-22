@@ -14,6 +14,8 @@ import {startFakeGithub} from './write-fake-github.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TOKEN = 'gh_ok'
+// 文章数按 content/posts 实际文件数算，作者增删文章后测试不用改
+const POSTS = readdirSync(join(ROOT, 'content', 'posts')).filter(f => f.endsWith('.md')).length
 
 if (!existsSync(join(ROOT, 'dist', 'write', 'index.html'))) {
   console.error('缺少 dist/write/index.html，请先运行 node tools/build.mjs 再运行本测试。')
@@ -121,7 +123,7 @@ try {
     await page.click('[data-save-key]')
     await page.locator('#w-app:not([hidden])').waitFor()
     await page.locator('.w-art').first().waitFor()
-    assert.equal(await page.locator('.w-art').count(), 8, '列表应为 8 篇')
+    assert.equal(await page.locator('.w-art').count(), POSTS, '列表应为 ' + POSTS + ' 篇')
     const afterConnect = await page.evaluate(() => ({
       stored: localStorage.getItem('helo-gh-token'),
       keyValue: document.querySelector('[data-key]').value,
@@ -130,7 +132,7 @@ try {
     assert.equal(afterConnect.stored, TOKEN, '令牌应存在 localStorage')
     assert.equal(afterConnect.keyValue, '', '连接成功后输入框应清空令牌')
     assert.equal(afterConnect.htmlHasToken, false, '页面 DOM 不应残留令牌')
-    pass('连接令牌后加载文章列表（8 篇），令牌只存 localStorage 且输入框清空')
+    pass('连接令牌后加载文章列表（' + POSTS + ' 篇），令牌只存 localStorage 且输入框清空')
 
     await page.click('[data-new-post]')
     await page.locator('#w-edit:not([hidden])').waitFor()
@@ -177,7 +179,7 @@ try {
 
     const tree = server.getTree()
     const postPaths = tree.filter(p => p.startsWith('content/posts/'))
-    assert.ok(postPaths.length >= 9, '新文章应加入 posts 目录')
+    assert.ok(postPaths.length >= POSTS + 1, '新文章应加入 posts 目录')
     let newPath = null, newContent = ''
     for (const p of postPaths) {
       const c = server.getFile(p).content
@@ -198,7 +200,7 @@ try {
     assert.ok(tree.includes(imgPath), '图片应按日期路径进入提交树：' + imgPath)
     const imgFile = server.getFile(imgPath)
     assert.ok(imgFile && Buffer.from(imgFile.base64, 'base64').length > 20, '提交的图片应有内容')
-    // 原有 8 篇保持原样
+    // 原有文章保持原样
     const originals = readdirSync(join(ROOT, 'content', 'posts')).filter(f => f.endsWith('.md'))
     for (const name of originals) {
       const got = server.getFile('content/posts/' + name)
@@ -396,9 +398,9 @@ try {
     await publishAndWait(page)
     const tree = server.getTree()
     assert.equal(tree.includes('content/posts/daily-done.md'), false, '待删除文章应从提交树里移除')
-    assert.equal(tree.filter(p => p.startsWith('content/posts/')).length, 7, '删除后应剩 7 篇')
-    await page.waitForFunction(() => document.querySelectorAll('.w-art').length === 7)
-    assert.equal(await page.locator('.w-art').count(), 7, '列表应刷新为 7 篇')
+    assert.equal(tree.filter(p => p.startsWith('content/posts/')).length, POSTS - 1, '删除后应剩 ' + (POSTS - 1) + ' 篇')
+    await page.waitForFunction(n => document.querySelectorAll('.w-art').length === n, POSTS - 1)
+    assert.equal(await page.locator('.w-art').count(), POSTS - 1, '列表应刷新为 ' + (POSTS - 1) + ' 篇')
     pass('删除文章：确认后随发布提交 sha:null，树与列表都移除')
     await ctx.close()
   } catch (e) { fail('测试 G（删除文章）', e) }

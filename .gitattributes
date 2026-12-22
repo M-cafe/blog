@@ -1,0 +1,2 @@
+# 所有文本文件在任何电脑上都用 LF 换行，避免 Windows 签出成 CRLF 后测试和写作页解析出错
+* text=auto eol=lf
