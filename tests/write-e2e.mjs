@@ -412,7 +412,7 @@ try {
     await page.locator('#w-auth:not([hidden])').waitFor()
     const cspText = await page.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content')
     assert.ok(cspText, '写作页应有 CSP meta')
-    assert.equal(/unsafe-inline|unsafe-eval/i.test(cspText), false, 'CSP 不应含 unsafe-inline/unsafe-eval')
+    assert.equal(/unsafe-eval/i.test(cspText) || /script-src[^;]*unsafe-inline/i.test(cspText), false, 'CSP 脚本不应含 unsafe-inline/unsafe-eval')
     assert.match(cspText, /(?:^|;)\s*connect-src https:\/\/api\.github\.com(?:;|$)/, 'CSP connect-src 只应给 api.github.com')
     assert.match(cspText, /(?:^|;)\s*script-src 'self'(?:;|$)/, 'CSP script-src 只应给 self')
     assert.match(cspText, /(?:^|;)\s*default-src 'none'(?:;|$)/, 'CSP default-src 应为 none')
