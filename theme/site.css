@@ -182,7 +182,7 @@ main{flex:1}
 .say h1{font-size:clamp(44px,4.9vw,72px);line-height:1.32;letter-spacing:.02em}
 .say h1 br+*{display:block}
 .motto{margin-top:18px;font-size:19px;line-height:1.7}
-.acts{display:flex;align-items:center;gap:30px;margin-top:28px}
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:22px 30px;margin-top:28px}
 
 /* 头像：圆形花头加一圈手绘冠毛，点一下晃两下 */
 .av{--aw:150px;position:relative;display:block;width:var(--aw);padding:0;margin:0 0 6px -12px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}

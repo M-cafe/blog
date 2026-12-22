@@ -12,6 +12,10 @@ const samePath = (href, base = location.href) => {
   try { return new URL(href, base).pathname === location.pathname } catch { return false }
 }
 const randomPost = document.querySelector('[data-random]')
+// 作者在这台设备上存过写作令牌，才显示“写点什么 / 改这篇”入口；其他人看不到
+try {
+  if (localStorage.getItem('helo-gh-token')) for (const el of document.querySelectorAll('.write-entry')) el.hidden = false
+} catch { /* 隐私模式读不到就当作未登录 */ }
 if (randomPost) {
   // #readings 是构建时排掉 test 测试文的候选，缺了就退回全量列表
   const pool = readJson('readings').length ? readJson('readings') : readJson('permalinks')

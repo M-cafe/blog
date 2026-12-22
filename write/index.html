@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data:; frame-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>写点什么 - I'm Helo</title>
+<link rel="icon" href="/blog/images/favicon.ico">
+<link rel="stylesheet" href="/blog/theme/site.css">
+<link rel="stylesheet" href="/blog/write/write.css">
+<script src="/blog/write/vendor/markdown-it.min.js"></script>
+<script src="/blog/write/vendor/katex.min.js"></script>
+<script src="/blog/write/vendor/js-yaml.min.js"></script>
+<script type="module" src="/blog/write/write.js"></script>
+</head>
+<body class="w-body">
+<script type="application/json" id="wcfg">{"owner":"M-cafe","repo":"blog","branch":"source","postsDir":"content/posts","imagesDir":"content/images","siteFile":"content/site.yml","siteUrl":"https://m-cafe.github.io/blog/"}</script>
+<div class="w-shell">
+
+<header class="w-top">
+<a class="w-back" href="/blog/"><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg><span>回网站</span></a>
+<p class="w-brand">写点什么</p>
+<button type="button" class="w-theme" data-w-theme aria-label="切换明暗"></button>
+</header>
+
+<main id="main" class="w-main">
+
+<!-- 第一次使用：连接钥匙 -->
+<section class="w-auth" id="w-auth" hidden aria-labelledby="w-auth-h">
+<h1 id="w-auth-h">连上你的博客</h1>
+<p class="w-lead">写作页把改动直接存到你的 GitHub 仓库，网站会自动发布。<b>钥匙（令牌）只保存在这台设备的这个浏览器里</b>，不会发给别人，也别把它贴到聊天里。</p>
+<ol class="w-steps">
+<li>打开 GitHub 的令牌页面：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a></li>
+<li>Token name 随便填，比如 <code>我的写作</code>。</li>
+<li>Expiration 建议选 <b>1 年</b>（到期后在这里换一把新的即可）。</li>
+<li>Repository access 选 <b>Only select repositories</b>，下面只挑 <code>M-cafe/blog</code>。</li>
+<li>Permissions 里把 <b>Contents</b> 设成 <b>Read and write</b>，把 <b>Actions</b> 设成 <b>Read-only</b>，其余保持 No access。</li>
+<li>点最下面的 Generate token，复制以 <code>github_pat_</code> 开头的那串。</li>
+</ol>
+<form class="w-keyform" data-keyform>
+<label for="w-key">把钥匙粘贴到这里</label>
+<textarea id="w-key" class="w-key" data-key rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="github_pat_..."></textarea>
+<div class="w-keybtns">
+<button type="submit" class="w-btn w-btn-primary" data-save-key>连上</button>
+<button type="button" class="w-btn" data-skip-key>先随便看看</button>
+</div>
+<p class="w-hint" data-key-hint>它会马上被检查一次，确认能用才保存。</p>
+</form>
+</section>
+
+<!-- 应用主体 -->
+<div class="w-app" id="w-app" hidden>
+<div class="w-cols">
+
+<section class="w-col w-list" id="w-list" aria-labelledby="w-list-h">
+<div class="w-list-head">
+<h1 id="w-list-h">文章</h1>
+<div class="w-list-actions">
+<button type="button" class="w-btn" data-new-post>写新文章</button>
+<button type="button" class="w-btn" data-edit-site>站点文字</button>
+<button type="button" class="w-btn w-btn-ghost" data-change-key>换钥匙</button>
+</div>
+</div>
+<p class="w-list-note" data-list-note>正在读取你的文章…</p>
+<ol class="w-articles" data-articles></ol>
+</section>
+
+<section class="w-col w-edit" id="w-edit" hidden aria-labelledby="w-edit-h">
+<div class="w-edit-top">
+<button type="button" class="w-btn w-btn-ghost" data-back-list><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>列表</button>
+<div class="w-seg" role="group" aria-label="编写或预览">
+<button type="button" class="w-seg-btn" data-mode="write" aria-pressed="true">编写</button>
+<button type="button" class="w-seg-btn" data-mode="preview" aria-pressed="false">预览</button>
+</div>
+<h1 id="w-edit-h" class="w-edit-title" data-edit-title>写新文章</h1>
+</div>
+
+<div class="w-editor" data-editor>
+<div class="w-fields">
+<div class="w-f">
+<label for="w-title">标题</label>
+<input id="w-title" data-title type="text" autocomplete="off" placeholder="这篇叫什么">
+</div>
+<div class="w-frow">
+<div class="w-f">
+<label for="w-date">日期</label>
+<input id="w-date" data-date type="datetime-local" step="60">
+</div>
+<div class="w-f">
+<label for="w-category">分类</label>
+<input id="w-category" data-category list="w-cats" autocomplete="off" placeholder="选一个或新写一个">
+<datalist id="w-cats" data-cats></datalist>
+</div>
+</div>
+<div class="w-f">
+<label for="w-tags">标签<span class="w-sub">输完按回车变成一个</span></label>
+<div class="w-tagbox" data-tagbox>
+<input id="w-tags" data-tags type="text" autocomplete="off" placeholder="电路、计划">
+</div>
+<ul class="w-chips" data-chips aria-label="已添加的标签"></ul>
+</div>
+<div class="w-f">
+<label for="w-body">正文</label>
+<div class="w-tools" role="toolbar" aria-label="正文工具">
+<button type="button" class="w-tool" data-md="bold" title="加粗（Ctrl/⌘+B）">粗</button>
+<button type="button" class="w-tool" data-md="heading" title="小标题">标题</button>
+<button type="button" class="w-tool" data-md="quote" title="引用">引用</button>
+<button type="button" class="w-tool" data-md="list" title="列表">列表</button>
+<button type="button" class="w-tool" data-md="link" title="链接">链接</button>
+<button type="button" class="w-tool" data-md="image" title="插入图片">图片</button>
+<button type="button" class="w-tool" data-md="math" title="行内公式">公式</button>
+<button type="button" class="w-tool" data-md="mathblock" title="公式块">公式块</button>
+<span class="w-tool-hint" data-tool-hint></span>
+</div>
+<textarea id="w-body" data-body class="w-body-input" spellcheck="false" placeholder="用 Markdown 写正文。公式用 $…$ 或 $$…$$，图片点“图”或直接把图拖进来、粘贴进来。"></textarea>
+<p class="w-draftline"><span data-draft-state></span> <button type="button" class="w-linkbtn" data-delete-post hidden>删除这篇</button></p>
+<input type="file" data-image-file accept="image/*" hidden>
+</div>
+</div>
+
+<div class="w-previewwrap" data-previewwrap hidden>
+<iframe class="w-preview" data-preview title="文章预览" sandbox="" referrerpolicy="no-referrer"></iframe>
+</div>
+</div>
+
+<div class="w-edit-foot"><p class="w-publish-state">改动会自动存到本机草稿；写完点下面的“发布到网站”。</p></div>
+</section>
+
+<section class="w-col w-site" id="w-site" hidden aria-labelledby="w-site-h">
+<div class="w-edit-top">
+<button type="button" class="w-btn w-btn-ghost" data-back-list2><svg class="w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>列表</button>
+<h1 id="w-site-h" class="w-edit-title">站点文字</h1>
+</div>
+<p class="w-lead">改这里的文字，保存后点“发布到网站”即可。每一项上方的说明写着它出现在哪里，带 <code>{ }</code> 的是占位符，保留即可。</p>
+<form class="w-site-form" data-site-form></form>
+<div class="w-edit-foot">
+<button type="button" class="w-btn w-btn-primary" data-save-site>保存站点文字</button>
+<p class="w-publish-state" data-site-state aria-live="polite"></p>
+</div>
+</section>
+
+<section class="w-col w-welcome" id="w-welcome">
+<h1 class="w-hello">开始写吧</h1>
+<p>左边是你已经发过的文章，点一篇就能改；也可以<b>写新文章</b>。</p>
+<p>写完点<b>发布到网站</b>，一两分钟后就能在网上看到。中途关掉页面也没关系，草稿会留在这台设备上。</p>
+</section>
+
+</div>
+
+<div class="w-bar" id="w-bar">
+<p class="w-publish-state" data-publish-state aria-live="polite"></p>
+<button type="button" class="w-btn w-btn-primary" data-publish>发布到网站</button>
+</div>
+</div>
+
+</main>
+</div>
+
+<p class="w-sr" role="status" aria-live="polite" data-announce></p>
+
+<svg class="w-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<clipPath id="w-clip"><circle cx="12" cy="12" r="11"/></clipPath>
+</defs></svg>
+</body>
+</html>
