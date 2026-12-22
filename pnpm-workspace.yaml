@@ -1,0 +1,4 @@
+# pnpm 11 默认 strictDepBuilds：未批准的依赖构建脚本会让 install 失败。
+# sharp 的预编译二进制随可选依赖安装，不需要运行它的安装脚本，这里显式禁用。
+allowBuilds:
+  sharp: false

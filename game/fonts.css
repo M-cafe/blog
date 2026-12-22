@@ -1,0 +1,8 @@
+/* 《借风》标题字体：朱雀仿宋（Helo 子集），由本站 /blog/theme/fonts/ 提供。 */
+@font-face {
+  font-family: "Helo Fangsong";
+  src: url("/blog/theme/fonts/zhuque-fangsong-helo.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

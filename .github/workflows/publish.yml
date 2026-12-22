@@ -1,0 +1,74 @@
+name: publish
+
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # 只有 source 分支可以发布：push 触发限定在 source，手动运行也不允许从别的分支发布
+    if: github.ref == 'refs/heads/source'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        run: pnpm build
+
+      - name: Check site
+        run: node tools/check.mjs
+
+      - name: Run tests
+        run: node tests/run-all.mjs
+
+      - name: Publish dist to main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PUBLISH_DIR="$RUNNER_TEMP/publish-main"
+          rm -rf "$PUBLISH_DIR"
+          mkdir -p "$PUBLISH_DIR"
+          cd "$PUBLISH_DIR"
+          git init -q -b main
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # 令牌只放进 git 的内存请求头配置，不写进远程网址，git 报错时也不会把令牌打到日志里
+          auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          git config 'http.https://github.com/.extraheader' "AUTHORIZATION: basic ${auth}"
+          unset auth GITHUB_TOKEN
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin main
+          git checkout -q -B main FETCH_HEAD
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/dist/." .
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then echo "No site changes to publish"; exit 0; fi
+          git commit -q -m "Publish site from ${GITHUB_SHA}"
+          git push origin main

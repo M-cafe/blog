@@ -1,0 +1,27 @@
+{
+  "name": "helo-field-notes",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.29.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/check.mjs",
+    "test:game": "node tests/run-all.mjs",
+    "preview": "node tools/preview.mjs",
+    "test:browser": "node tools/browser.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.1.2",
+    "js-yaml": "^4.3.3",
+    "katex": "0.16.25",
+    "markdown-it": "^14.3.4",
+    "sharp": "0.34.5",
+    "subset-font": "^2.10.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,211 @@
+# Helo 博客的全站文字。改这里就能改页面上的文字，不用碰模板。
+# 每一项上方的中文注释说明它出现在哪里；带 {xxx} 的是占位符，保留即可。
+
+# 站点基本信息
+site:
+  # 站名，出现在浏览器标题后缀、页眉品牌和无障碍标签里
+  name: "I'm Helo"
+  # 作者名，出现在文章署名、页脚、关于页和文章页作者栏
+  author: helo
+  # 首页浏览器标题，也出现在首页的分享标题里
+  homeTitle: "I'm Helo = Welcome to my site！ = 不能把未来交给未来，所以现在就开始行动"
+  # 网站简介，出现在没有单独摘要的页面描述（meta description）
+  description: helo 的个人博客，记录学习中的知识点与感想。
+  # 站点副标题，出现在页脚第一行
+  tagline: 我的旅途，和蒲公英的约定
+
+# 联系方式（沿用原站 links 页公开的地址）
+contact:
+  # GitHub 主页，出现在页脚、关于页和链接页
+  github: https://github.com/M-cafe
+  # 联系邮箱，留空就不在网站上显示；要显示时写成 "mailto:名字@例子.com"
+  email: ""
+
+# 导航菜单
+nav:
+  # 页眉导航：文章
+  posts: 文章
+  # 页眉导航：分类
+  categories: 分类
+  # 页眉导航：标签
+  tags: 标签
+  # 页眉导航和首页板块标题：星系
+  game: 星系
+  # 页眉、页脚和关于页链接：关于
+  about: 关于
+  # 页脚和关于页链接：友人
+  friends: 友人
+  # 页脚和关于页链接：链接
+  links: 链接
+  # 页脚和关于页链接：GitHub
+  github: GitHub
+  # 页脚和关于页链接：邮件
+  email: 邮件
+  # 页脚订阅链接：订阅
+  subscribe: 订阅
+
+# 首页文字
+home:
+  # 首页大标题（换行会显示成两行）
+  title: |-
+    我的旅途，
+    和蒲公英的约定
+  # 首页副标题
+  motto: 不能把未来交给未来，所以现在就开始行动
+  # 首页“吹一口气”按钮
+  blow: 吹一口气
+  # 首页“玩《借风》”按钮
+  play: 玩《借风》
+  # 首页文章列表标题：最近写的
+  recent: 最近写的
+  # 首页“全部 N 篇”链接（{count} 会替换成文章数）
+  allPosts: "全部 {count} 篇"
+  # 首页引用的句子（会在文章里找到包含这句话的文章并链接过去）
+  quote: 我会在这个个人博客中记载一些修考中的知识点，以及学习中的感想。
+  # 首页随机推荐标题：随便翻翻
+  picks: 随便翻翻
+  # 首页随机推荐“换几篇”按钮
+  reshuffle: 换几篇
+
+# 《借风》游戏入口文字
+game:
+  # 游戏名，出现在首页“星系”板块
+  title: 借风
+  # 游戏网址
+  url: /blog/vega/
+  # 首页“开始玩”按钮
+  start: 开始玩
+  # 首页游戏介绍（换行会显示成两行）
+  description: |-
+    按住，收起冠毛，穿过逆风。
+    松开，让风托住你。
+  # 文章页底部链接：带着这粒种子去玩《借风》
+  carry: 带着这粒种子去玩《借风》
+
+# 各页面的浏览器标题和页内大标题
+pages:
+  # 归档页标题：写过的
+  archives: 写过的
+  # 分类页标题：分类
+  categories: 分类
+  # 标签页标题：标签
+  tags: 标签
+  # 友人页标题：友人
+  friends: 友人
+  # 链接页标题：链接
+  links: 链接
+  # 关于页浏览器标题：关于
+  about: 关于
+
+# 关于页
+about:
+  # 关于页大标题
+  heading: helo
+  # 关于页标题下方的一句话
+  lead: 我的旅途，和蒲公英的约定
+  # 关于页引用的正文（会在文章里找到同时包含这几句话的文章并链接过去）
+  lines:
+    - 我会在这个个人博客中记载一些修考中的知识点，以及学习中的感想。
+    - 我的专业是EE，请多指教！
+
+# 友人页
+friends:
+  # 友人页还没有友人时的提示
+  empty: 这里还没有友人的站点。
+  # 友人页的邮件联系链接
+  contact: 写邮件给 helo
+
+# 链接页
+linksPage:
+  # 链接页的读屏小标题（同时用作标题锚点）
+  srTitle: 🔗 链接
+  # 链接页 GitHub 一项的名称
+  githubLabel: My Github
+  # 链接页邮箱一项的名称
+  emailLabel: My Email
+  # 链接页邮箱一项的说明小字
+  emailNote: 写邮件
+
+# 文章页和页脚通用的版权、打赏、信息栏文字
+article:
+  # 文章页信息栏“作者”标签
+  authorLabel: 作者
+  # 文章页信息栏“原文链接”标签
+  sourceLabel: 原文链接
+  # 文章页信息栏“版权声明”标签
+  copyrightLabel: 版权声明
+  # 版权声明句子（{license} 会替换成许可协议链接）
+  licenseText: "All articles in this blog are licensed under {license} unless stating additionally."
+  # 许可协议名称
+  licenseName: (CC) BY-NC-SA
+  # 许可协议链接地址
+  licenseUrl: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh
+  # 打赏折叠栏标题
+  rewardSummary: 打赏
+  # 打赏折叠栏里的警告
+  rewardWarning: 这三张是原站主题自带的占位图，不是收款码，请不要用来支付。
+  # 打赏占位图的无障碍说明（{name} 会替换成图片名称）
+  rewardAlt: "{name} 占位图，不可支付"
+  # 打赏占位图的图注（{name} 会替换成图片名称）
+  rewardCaption: "{name}（占位图）"
+  # 打赏占位图的名称和图片路径（按顺序显示）
+  rewardItems:
+    - name: WeChat Pay
+      image: /blog/images/wechatpay.png
+    - name: Alipay
+      image: /blog/images/alipay.png
+    - name: PayPal
+      image: /blog/images/paypal.png
+
+# 页脚
+footer:
+  # 页脚版权起始年份
+  since: 2010
+  # 页脚原站署名句子（{hexo}、{shoka} 会替换成链接）
+  origin: 原站由 {hexo} 和 {shoka} 生成
+  # 页脚“随风读一篇”按钮
+  random: 随风读一篇
+
+# 404 页面
+notFound:
+  # 404 页表情标题
+  kaomoji: Σ( ° △ °|||)︴404!
+  # 404 页提示语
+  message: 这个地址没有页面。
+  # 404 页“回首页”链接
+  home: 回首页
+  # 404 页“搜索”按钮
+  search: 搜索
+
+# 页面里的通用小字和结构标签
+common:
+  # 文章数量，如“8 篇”（{count} 会替换成文章数）
+  postCount: "{count} 篇"
+  # 分类页每个分类下的数量说明（{count} 会替换成文章数）
+  categorySummary: "{count} 篇，最近一篇是"
+  # 归档页两篇文章间隔提示（{days} 会替换成天数）
+  gapDays: "隔了 {days} 天"
+  # 归档页和 404 页“看全部文章”链接
+  allArchives: 看全部文章
+  # 列表页“全部标签”链接
+  allTags: 全部标签
+  # 列表页“全部分类”链接
+  allCategories: 全部分类
+  # 文章页日期“写于”
+  written: 写于
+  # 文章页日期“改于”
+  edited: 改于
+  # 文章页相邻文章“后一篇”
+  newer: 后一篇
+  # 文章页相邻文章“前一篇”
+  older: 前一篇
+  # 文章页目录标题
+  toc: 本文目录
+  # 归档页用来在文章里找的句子：真的很久，很久没有更新了
+  quiet: 真的很久，很久没有更新了
+  # 文章页标签区的读屏标题
+  tagsLabel: 标签
+  # 归档页年份单位：年
+  yearUnit: 年
+  # 归档页月份单位：月
+  monthUnit: 月

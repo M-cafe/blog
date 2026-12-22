@@ -1,0 +1,216 @@
+{
+  "sourceCommit": "880d5bb",
+  "posts": [
+    {
+      "title": "我的第一篇博客",
+      "url": "/blog/2025/02/22/我的第一篇博客/",
+      "canonical": "https://m-cafe.github.io/blog/2025/02/22/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/",
+      "date": "2025-02-22T23:49:56+09:00",
+      "modified": "2025-05-16T21:27:05+09:00",
+      "published": "2025-02-22T23:49:56+09:00",
+      "updated": "2025-05-16T21:27:05+09:00",
+      "category": "日志",
+      "tags": [],
+      "excerpt": "这是我的第一篇博客",
+      "text": "这是我的第一篇博客。为什么突然想到写博客呢，可能是到了一年中最紧张的时候了，想有个地方写写自己的感想。首先要谢谢shoka大佬的开源，对于美术和代码能力一坨的我来说，能用上这样的界面实属荣幸。我会在这个个人博客中记载一些修考中的知识点，以及学习中的感想。我的专业是EE，请多指教！本站基于Hexo与github搭建。文章内容非经允许，请勿转载发表！ThissiteisbasedonHexoandgithub.Pleasedonotreprintthecontentofthearticlewithoutpermission!",
+      "equations": [],
+      "images": []
+    },
+    {
+      "title": "经常忘记的三角函数知识",
+      "url": "/blog/2025/02/23/经常忘记的三角函数知识/",
+      "canonical": "https://m-cafe.github.io/blog/2025/02/23/%E7%BB%8F%E5%B8%B8%E5%BF%98%E8%AE%B0%E7%9A%84%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0%E7%9F%A5%E8%AF%86/",
+      "date": "2025-02-23T10:32:33+09:00",
+      "modified": "2025-02-25T23:30:01+09:00",
+      "published": "2025-02-23T10:32:33+09:00",
+      "updated": "2025-02-25T23:30:01+09:00",
+      "category": "数学基础",
+      "tags": [
+        "数学",
+        "基础"
+      ],
+      "excerpt": "万能代换公式",
+      "text": "万能代换公式\\begin{gathered}u=\\tan\\frac{x}{2}\\\\\\sinx=\\frac{2u}{1+u^2}\\\\\\cosx=\\frac{1-u^2}{1+u^2}\\end{gathered}积化和差公式\\begin{gathered}\\sinx\\cosy=\\frac{1}{2}\\left[\\sin(x+y)+\\sin(x-y)\\right]\\\\\\cosx\\siny=\\frac{1}{2}\\left[\\sin(x+y)-\\sin(x-y)\\right]\\\\\\cosx\\cosy=\\frac{1}{2}\\left[\\cos(x+y)+\\cos(x-y)\\right]\\\\\\sinx\\siny=\\frac{1}{2}\\left[\\cos(x-y)-\\cos(x+y)\\right]\\end{gathered}",
+      "equations": [
+        "\\begin{gathered}u=\\tan\\frac{x}{2}\\\\\\sinx=\\frac{2u}{1+u^2}\\\\\\cosx=\\frac{1-u^2}{1+u^2}\\end{gathered}",
+        "\\begin{gathered}\\sinx\\cosy=\\frac{1}{2}\\left[\\sin(x+y)+\\sin(x-y)\\right]\\\\\\cosx\\siny=\\frac{1}{2}\\left[\\sin(x+y)-\\sin(x-y)\\right]\\\\\\cosx\\cosy=\\frac{1}{2}\\left[\\cos(x+y)+\\cos(x-y)\\right]\\\\\\sinx\\siny=\\frac{1}{2}\\left[\\cos(x-y)-\\cos(x+y)\\right]\\end{gathered}"
+      ],
+      "images": []
+    },
+    {
+      "title": "有意义的题目-电路叠加定理篇",
+      "url": "/blog/2025/02/23/有意义的题目-电路叠加定理/",
+      "canonical": "https://m-cafe.github.io/blog/2025/02/23/%E6%9C%89%E6%84%8F%E4%B9%89%E7%9A%84%E9%A2%98%E7%9B%AE-%E7%94%B5%E8%B7%AF%E5%8F%A0%E5%8A%A0%E5%AE%9A%E7%90%86/",
+      "date": "2025-02-23T21:43:51+09:00",
+      "modified": "2025-02-25T23:39:37+09:00",
+      "published": "2025-02-23T21:43:51+09:00",
+      "updated": "2025-02-25T23:39:37+09:00",
+      "category": "电路真题",
+      "tags": [
+        "电路真题",
+        "电路"
+      ],
+      "excerpt": "今天一共写了两道电路大题，一题是九大综合理工的，主要考点是网孔电流法",
+      "text": "今天一共写了两道电路大题，一题是九大综合理工的，主要考点是网孔电流法。另一题是东工电气的一道考题，考点是戴维南和叠加定理，私以为这题非常巧妙，甚至可以成为叠加定理理解的最后重要环节，于是将其放上博客；但是因为篇幅较长，可能一时半会比较难完工。首先附上这道题：1）是比较简单的戴维南等效电路。计算得出：V_A=\\frac{E1}{2}2）依旧是等效电路，稍微加点计算过程吧计算过程：R_o=\\frac{1}{\\frac{1}{3R}+\\frac{1}{2R}}=\\frac{6}{5}RV_o=\\frac{\\frac{6}{5}R}{\\frac{6}{5}R+2R}\\cdotE=\\frac{3}{8}EV_A=\\frac{3}{8}E\\cdot\\frac{2R}{2R+R}=\\frac{1}{4}E_23）第三问烦一点，嗯算就完事了计算得出：V_A=\\frac{E3}{8}4）第四问，对他使用叠加定理吧V_A=\\frac{E1}{2}+\\frac{1}{4}E_2+\\frac{E3}{8}5）很好算，第一问都把它等效的差不多了R_{\\text{等效}}=\\frac{1}{\\frac{1}{2R}+\\frac{1}{2R}}=R6）其实就是4和5的答案，等效电路R_o=RE_o=\\frac{E1}{2}+\\frac{1}{4}E_2+\\frac{E3}{8}7）先画一个图V_A=\\frac{R_L}{R_o+R_L}\\cdotE_0=\\frac{R_L}{R_o+R_L}\\cdot\\left(\\frac{E_1}{2}+\\frac{E_2}{4}+\\frac{E_3}{8}\\right)",
+      "equations": [
+        "V_A=\\frac{E1}{2}",
+        "R_o=\\frac{1}{\\frac{1}{3R}+\\frac{1}{2R}}=\\frac{6}{5}R",
+        "V_o=\\frac{\\frac{6}{5}R}{\\frac{6}{5}R+2R}\\cdotE=\\frac{3}{8}E",
+        "V_A=\\frac{3}{8}E\\cdot\\frac{2R}{2R+R}=\\frac{1}{4}E_2",
+        "V_A=\\frac{E3}{8}",
+        "V_A=\\frac{E1}{2}+\\frac{1}{4}E_2+\\frac{E3}{8}",
+        "R_{\\text{等效}}=\\frac{1}{\\frac{1}{2R}+\\frac{1}{2R}}=R",
+        "R_o=R",
+        "E_o=\\frac{E1}{2}+\\frac{1}{4}E_2+\\frac{E3}{8}",
+        "V_A=\\frac{R_L}{R_o+R_L}\\cdotE_0",
+        "=\\frac{R_L}{R_o+R_L}\\cdot\\left(\\frac{E_1}{2}+\\frac{E_2}{4}+\\frac{E_3}{8}\\right)"
+      ],
+      "images": [
+        "/blog/2025/02/23/有意义的题目-电路叠加定理/q1.png",
+        "/blog/2025/02/23/有意义的题目-电路叠加定理/dv.png",
+        "/blog/2025/02/23/有意义的题目-电路叠加定理/dv2.png",
+        "/blog/2025/02/23/有意义的题目-电路叠加定理/dv3.png",
+        "/blog/2025/02/23/有意义的题目-电路叠加定理/dv4.png"
+      ]
+    },
+    {
+      "title": "test",
+      "url": "/blog/2025/02/23/test/",
+      "canonical": "https://m-cafe.github.io/blog/2025/02/23/test/",
+      "date": "2025-02-23T10:05:49+09:00",
+      "modified": "2025-02-23T23:08:00+09:00",
+      "published": "2025-02-23T10:05:49+09:00",
+      "updated": "2025-02-23T23:08:00+09:00",
+      "category": "测试",
+      "tags": [],
+      "excerpt": "这是一篇博客是为了测试能否正常显示数学公式",
+      "text": "这是一篇博客是为了测试能否正常显示数学公式行内公式：\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}块级公式：\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}",
+      "equations": [
+        "\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}",
+        "\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}"
+      ],
+      "images": []
+    },
+    {
+      "title": "电路中的常用方法-回路电流法",
+      "url": "/blog/2025/02/24/电路中的常用方法-回路电流法/",
+      "canonical": "https://m-cafe.github.io/blog/2025/02/24/%E7%94%B5%E8%B7%AF%E4%B8%AD%E7%9A%84%E5%B8%B8%E7%94%A8%E6%96%B9%E6%B3%95-%E5%9B%9E%E8%B7%AF%E7%94%B5%E6%B5%81%E6%B3%95/",
+      "date": "2025-02-24T15:58:22+09:00",
+      "modified": "2025-02-24T22:42:14+09:00",
+      "published": "2025-02-24T15:58:22+09:00",
+      "updated": "2025-02-24T22:42:14+09:00",
+      "category": "电路知识",
+      "tags": [
+        "电路"
+      ],
+      "excerpt": "关于回路电流法，其实也是基于基尔霍夫定理的一种电流分析方式（回路电流的本质是KVL方程）",
+      "text": "关于回路电流法，其实也是基于基尔霍夫定理的一种电流分析方式（回路电流的本质是KVL方程）。",
+      "equations": [],
+      "images": []
+    },
+    {
+      "title": "电路题目合集1",
+      "url": "/blog/2025/05/16/电路题目合集1/",
+      "canonical": "https://m-cafe.github.io/blog/2025/05/16/%E7%94%B5%E8%B7%AF%E9%A2%98%E7%9B%AE%E5%90%88%E9%9B%861/",
+      "date": "2025-05-16T21:30:49+09:00",
+      "modified": "2025-05-19T01:42:46+09:00",
+      "published": "2025-05-16T21:30:49+09:00",
+      "updated": "2025-05-19T01:42:46+09:00",
+      "category": "电路知识",
+      "tags": [
+        "电路",
+        "计划习题"
+      ],
+      "excerpt": "每个合集目前准备放30题左右的容量，主要以图片形式",
+      "text": "每个合集目前准备放30题左右的容量，主要以图片形式。因为调整图片大小工作量大，目前准备使用固定大小或不管大小。12345",
+      "equations": [],
+      "images": [
+        "/blog/2025/05/16/电路题目合集1/q1.png",
+        "/blog/2025/05/16/电路题目合集1/q2.png",
+        "/blog/2025/05/16/电路题目合集1/q3.png",
+        "/blog/2025/05/16/电路题目合集1/q4.png",
+        "/blog/2025/05/16/电路题目合集1/q5.png"
+      ]
+    },
+    {
+      "title": "每日待办-10月末",
+      "url": "/blog/2025/10/24/待办事项-3月/",
+      "canonical": "https://m-cafe.github.io/blog/2025/10/24/%E5%BE%85%E5%8A%9E%E4%BA%8B%E9%A1%B9-3%E6%9C%88/",
+      "date": "2025-10-24T00:41:00+09:00",
+      "modified": "2025-10-24T00:48:46+09:00",
+      "published": "2025-10-24T00:41:00+09:00",
+      "updated": "2025-10-24T00:48:46+09:00",
+      "category": "日志",
+      "tags": [
+        "计划"
+      ],
+      "excerpt": "“真的很久，很久没有更新了”",
+      "text": "“真的很久，很久没有更新了”十月末待办事项：10月24日-10月30日：1.复习微分2.写掉暂态练习3.复习线代",
+      "equations": [],
+      "images": []
+    },
+    {
+      "title": "每日已办",
+      "url": "/blog/2025/10/24/每日已办/",
+      "canonical": "https://m-cafe.github.io/blog/2025/10/24/%E6%AF%8F%E6%97%A5%E5%B7%B2%E5%8A%9E/",
+      "date": "2025-10-24T00:39:10+09:00",
+      "modified": "2025-10-24T00:43:58+09:00",
+      "published": "2025-10-24T00:39:10+09:00",
+      "updated": "2025-10-24T00:43:58+09:00",
+      "category": "日志",
+      "tags": [
+        "计划"
+      ],
+      "excerpt": "10-24 重新更新了网页",
+      "text": "10-24重新更新了网页",
+      "equations": [],
+      "images": []
+    }
+  ],
+  "pages": [
+    "/blog/",
+    "/blog/2025/02/22/我的第一篇博客/",
+    "/blog/2025/02/23/test/",
+    "/blog/2025/02/23/有意义的题目-电路叠加定理/",
+    "/blog/2025/02/23/经常忘记的三角函数知识/",
+    "/blog/2025/02/24/电路中的常用方法-回路电流法/",
+    "/blog/2025/05/16/电路题目合集1/",
+    "/blog/2025/10/24/待办事项-3月/",
+    "/blog/2025/10/24/每日已办/",
+    "/blog/404.html",
+    "/blog/about/",
+    "/blog/archives/",
+    "/blog/archives/2025/",
+    "/blog/archives/2025/02/",
+    "/blog/archives/2025/05/",
+    "/blog/archives/2025/10/",
+    "/blog/categories/",
+    "/blog/categories/数学基础/",
+    "/blog/categories/日志/",
+    "/blog/categories/测试/",
+    "/blog/categories/电路真题/",
+    "/blog/categories/电路知识/",
+    "/blog/friends/",
+    "/blog/links/",
+    "/blog/tags/",
+    "/blog/tags/基础/",
+    "/blog/tags/数学/",
+    "/blog/tags/电路/",
+    "/blog/tags/电路真题/",
+    "/blog/tags/计划/",
+    "/blog/tags/计划习题/",
+    "/blog/vega/"
+  ],
+  "pageTexts": {
+    "/blog/": "跳到正文 文章分类标签星系关于 每日待办-10月末每日已办电路题目合集1电路中的常用方法-回路电流法有意义的题目-电路叠加定理篇经常忘记的三角函数知识test我的第一篇博客 我的旅途，和蒲公英的约定 不能把未来交给未来，所以现在就开始行动 吹一口气玩《借风》 最近写的全部 8 篇 每日待办-10月末 2025-10-24日志“真的很久，很久没有更新了”每日已办 2025-10-24日志10-24 重新更新了网页电路题目合集1 2025-05-16电路知识每个合集目前准备放30题左右的容量，主要以图片形式电路中的常用方法-回路电流法 2025-02-24电路知识关于回路电流法，其实也是基于基尔霍夫定理的一种电流分析方式（回路电流的本质是KVL方程）有意义的题目-电路叠加定理篇 2025-02-23电路真题今天一共写了两道电路大题，一题是九大综合理工的，主要考点是网孔电流法经常忘记的三角函数知识 2025-02-23数学基础万能代换公式test 2025-02-23测试这是一篇博客是为了测试能否正常显示数学公式我的第一篇博客 2025-02-22日志这是我的第一篇博客 我会在这个个人博客中记载一些修考中的知识点，以及学习中的感想。我的第一篇博客2025-02-22 星系借风按住，收起冠毛，穿过逆风。松开，让风托住你。开始玩 我的旅途，和蒲公英的约定 © 2010 – 2025 helo @ I'm Helo 原站由 Hexo 和 Shoka 生成 随风读一篇 关于友人链接GitHub邮件订阅",
+    "/blog/about/": "跳到正文 文章分类标签星系关于 helo我的旅途，和蒲公英的约定 我会在这个个人博客中记载一些修考中的知识点，以及学习中的感想。我的专业是EE，请多指教！我的第一篇博客2025-02-22 GitHub邮件友人链接 随便翻翻换几篇 我的第一篇博客 2025-02-22日志这是我的第一篇博客电路题目合集1 2025-05-16电路知识每个合集目前准备放30题左右的容量，主要以图片形式电路中的常用方法-回路电流法 2025-02-24电路知识关于回路电流法，其实也是基于基尔霍夫定理的一种电流分析方式（回路电流的本质是KVL方程） 我的旅途，和蒲公英的约定 © 2010 – 2025 helo @ I'm Helo 原站由 Hexo 和 Shoka 生成 随风读一篇 关于友人链接GitHub邮件订阅",
+    "/blog/friends/": "跳到正文 文章分类标签星系关于 友人这里还没有友人的站点。写邮件给 heloAll articles in this blog are licensed under (CC) BY-NC-SA unless stating additionally.打赏这三张是原站主题自带的占位图，不是收款码，请不要用来支付。WeChat Pay（占位图）Alipay（占位图）PayPal（占位图） 我的旅途，和蒲公英的约定 © 2010 – 2025 helo @ I'm Helo 原站由 Hexo 和 Shoka 生成 随风读一篇 关于友人链接GitHub邮件订阅",
+    "/blog/links/": "跳到正文 文章分类标签星系关于 链接🔗 链接My Githubgithub.com/M-cafeMy Email写邮件All articles in this blog are licensed under (CC) BY-NC-SA unless stating additionally.打赏这三张是原站主题自带的占位图，不是收款码，请不要用来支付。WeChat Pay（占位图）Alipay（占位图）PayPal（占位图） 我的旅途，和蒲公英的约定 © 2010 – 2025 helo @ I'm Helo 原站由 Hexo 和 Shoka 生成 随风读一篇 关于友人链接GitHub邮件订阅"
+  },
+  "counts": {
+    "posts": 8,
+    "equations": 15,
+    "photos": 10,
+    "pages": 32
+  }
+}
